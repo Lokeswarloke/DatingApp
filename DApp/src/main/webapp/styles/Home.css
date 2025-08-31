@@ -1,0 +1,643 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #0d0d0d;
+    --secondary-black: #1a1a1a;
+    --accent-purple: #6b46c1;
+    --accent-pink: #ec4899;
+    --heart-red: #ef4444;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --border-color: rgba(255, 255, 255, 0.12);
+    --shadow-light: rgba(107, 70, 193, 0.2);
+    --shadow-dark: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, var(--primary-black) 0%, #1e1e2e 50%, #2d1b3d 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+    overflow-x: hidden;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.nav-bar {
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 8px 32px var(--shadow-dark);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.profile-btn {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            border: none;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(107, 70, 193, 0.3);
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .profile-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .profile-btn:hover::before {
+            left: 100%;
+        }
+
+        .profile-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(107, 70, 193, 0.4);
+        }
+
+        .profile-btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+.search-container {
+    position: relative;
+    margin-left: 8px;
+}
+
+.search-bar {
+    background: var(--card-bg);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 14px 54px 14px 20px;
+    color: var(--text-primary);
+    width: 320px;
+    outline: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(20px);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.search-bar:focus {
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 4px rgba(107, 70, 193, 0.1), 0 8px 32px rgba(107, 70, 193, 0.2);
+    transform: translateY(-2px);
+}
+
+.search-bar::placeholder {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.search-icon {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-purple);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.search-icon:hover {
+    color: var(--accent-pink);
+    transform: translateY(-50%) scale(1.2);
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.nav-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(20px);
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+}
+
+.nav-btn:hover::before {
+    width: 100%;
+}
+
+.nav-btn:hover {
+    border-color: var(--accent-purple);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(107, 70, 193, 0.25);
+    color: white;
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+    border-color: transparent;
+    color: white;
+}
+
+.logout-btn {
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.logout-btn::before {
+    background: linear-gradient(135deg, var(--heart-red), #dc2626);
+}
+
+.logout-btn:hover {
+    border-color: var(--heart-red);
+    color: white;
+}
+
+.main-content {
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 60px;
+    font-weight: 400;
+}
+
+.profiles-container {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 0;
+}
+
+.profiles-scroll {
+    display: flex;
+    gap: 28px;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: 0 70px;
+}
+
+.profile-card {
+    min-width: 220px;
+    height: 320px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 40px var(--shadow-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(107, 70, 193, 0.05), rgba(236, 72, 153, 0.05));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.profile-card:hover::before {
+    opacity: 1;
+}
+
+.profile-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(107, 70, 193, 0.2);
+    border-color: var(--accent-purple);
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    box-shadow: 0 8px 25px rgba(107, 70, 193, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-avatar::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+    opacity: 0;
+}
+
+.profile-card:hover .profile-avatar {
+    transform: scale(1.08);
+    box-shadow: 0 12px 35px rgba(107, 70, 193, 0.4);
+}
+
+.profile-card:hover .profile-avatar::before {
+    opacity: 1;
+    animation: shine 0.6s ease-in-out;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.profile-age {
+    font-size: 14px;
+    color: var(--accent-pink);
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.profile-location {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.profile-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.interest-tag {
+    background: rgba(107, 70, 193, 0.15);
+    color: var(--accent-purple);
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 1px solid rgba(107, 70, 193, 0.2);
+    transition: all 0.3s ease;
+}
+
+.interest-tag:hover {
+    background: var(--accent-purple);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+    border: none;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 25px rgba(107, 70, 193, 0.3);
+    font-size: 18px;
+    z-index: 10;
+    backdrop-filter: blur(20px);
+}
+
+.scroll-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 12px 35px rgba(107, 70, 193, 0.4);
+}
+
+.scroll-btn:active {
+    transform: translateY(-50%) scale(1.05);
+}
+
+.scroll-left {
+    left: 20px;
+}
+
+.scroll-right {
+    right: 20px;
+}
+
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.heart {
+    position: absolute;
+    color: var(--heart-red);
+    font-size: 18px;
+    animation: float 12s infinite linear;
+    opacity: 0.15;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.15;
+    }
+    90% {
+        opacity: 0.15;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.stats-section {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.stat-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-purple);
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent-purple);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+    .nav-bar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .nav-left {
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .search-bar {
+        width: 280px;
+    }
+    
+    .nav-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .profile-card {
+        min-width: 200px;
+        height: 300px;
+        padding: 20px;
+    }
+    
+    .profiles-scroll {
+        padding: 0 40px;
+        gap: 20px;
+    }
+    
+    .main-content {
+        padding: 40px 20px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .stats-section {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-buttons {
+        gap: 8px;
+    }
+    
+    .nav-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+    
+    .profile-card {
+        min-width: 180px;
+        height: 280px;
+    }
+}
+/* Additional CSS styles for Home.css - Add these to your existing Home.css file */
+
+/* Profile Card Structure Updates */
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 280px;
+}
+
+.profile-content {
+    flex: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.profile-content:hover {
+    transform: translateY(-8px);
+}
+
+/* Profile Actions Section */
+.profile-actions {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-color, #e1e5e9);
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 0 0 16px 16px;
+    margin: 0 -16px -16px -16px;
+}
+
+/* Chat Button Styles */
+.chat-btn {
+    width: 100%;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.chat-btn:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46a6 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.chat-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.chat-btn i {
+    font-size: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .profile-card {
+        min-height: 260px;
+    }
+    
+    .profile-actions {
+        padding: 10px 12px;
+    }
+    
+    .chat-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+/* Profile job styling */
+.profile-job {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary, #6c757d);
+    margin: 6px 0;
+    font-style: italic;
+}
+
+.profile-job i {
+    font-size: 12px;
+    color: var(--accent-color, #667eea);
+}
